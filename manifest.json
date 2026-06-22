@@ -1,0 +1,17 @@
+{
+  "name": "SukaSehat Desa Sukowarno",
+  "short_name": "SukaSehat",
+  "description": "Sistem Informasi Kesehatan Mandiri Desa Sukowarno",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2966/2966327.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

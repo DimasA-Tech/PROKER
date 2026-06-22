@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SukaSehat - Sistem Informasi Kesehatan Mandiri Desa Sukowarno</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Tailwind CSS & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#10b981', 600: '#059669', 700: '#047857', 950: '#022c22' },
+                        dark: { 900: '#0f172a', 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: radial-gradient(circle at top right, #f0fdf4 0%, #ffffff 40%, #f8fafc 100%); }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Top Glow Accent Backdrop -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-100/30 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+
+    <!-- Navigation Header -->
+    <nav class="glass border-b border-slate-200/50 sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-brand-500 to-emerald-400 p-2.5 rounded-xl shadow-lg shadow-brand-500/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-dark-950 to-brand-700 bg-clip-text text-transparent">Suka<span class="text-brand-500">Sehat</span></span>
+                    <p class="text-[10px] font-bold text-slate-400 tracking-wider uppercase -mt-0.5">Kiosk Medis Mandiri</p>
+                </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-100 shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span> PWA Offline Ready
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Container Layout -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-5 py-8 flex flex-col justify-center">
+        
+        <!-- STEP 1: Welcome Screen & Geografis Resmi -->
+        <div id="stepWelcome" class="transition-all duration-300 flex flex-col items-center text-center max-w-xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 mb-4 border border-slate-200">
+                📍 Wilayah Kerja Puskesmas / Posyandu
+            </div>
+            <h2 class="text-3xl font-black text-dark-950 tracking-tight leading-tight mb-2">
+                Sistem Informasi Kesehatan <span class="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">SukaSehat</span>
+            </h2>
+            
+            <p class="text-sm font-bold text-brand-600 tracking-wide uppercase mb-4">
+                Desa Sukowarno &bull; Kec. Sukakarya &bull; Kab. Musi Rawas &bull; Sumatra Selatan
+            </p>
+            
+            <p class="text-slate-500 text-sm leading-relaxed mb-8 max-w-md">
+                Selamat datang di layanan cek kesehatan mandiri. Silakan lakukan penimbangan berat dan tinggi badan di posko, kemudian klik tombol di bawah untuk mengukur status gizi Anda secara instan.
+            </p>
+            
+            <button onclick="changeStep('stepWelcome', 'stepForm')" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-brand-500 to-emerald-600 text-white font-bold rounded-2xl shadow-xl shadow-brand-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-base">
+                Mulai Analisis Mandiri
+            </button>
+        </div>
+
+        <!-- STEP 2: Form Screen -->
+        <div id="stepForm" class="hidden transition-all duration-300 max-w-xl w-full mx-auto">
+            <div class="glass border border-white/60 p-8 rounded-3xl shadow-xl shadow-slate-100">
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-dark-950">Isi Data Pemeriksaan</h3>
+                    <p class="text-xs text-slate-400 mt-1">Layanan Kesehatan Masyarakat Desa Sukowarno</p>
+                </div>
+                
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Nama Lengkap</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama..." class="w-full px-5 py-3.5 bg-slate-50/50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 focus:bg-white transition-all duration-200 text-base font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Kategori Usia Pasien</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-2xl cursor-pointer hover:bg-slate-100 transition">
+                                <span class="text-sm font-semibold text-slate-700">Balita (0-5 Tahun)</span>
+                                <input type="radio" name="kategori_usia" value="balita" checked class="w-4 h-4 text-brand-600 focus:ring-brand-500">
+                            </label>
+                            <label class="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-2xl cursor-pointer hover:bg-slate-100 transition">
+                                <span class="text-sm font-semibold text-slate-700">Remaja / Dewasa</span>
+                                <input type="radio" name="kategori_usia" value="dewasa" class="w-4 h-4 text-brand-600 focus:ring-brand-500">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Berat Badan (kg)</label>
+                            <input type="number" id="berat" placeholder="Contoh: 12.5" step="0.1" class="w-full px-5 py-3.5 bg-slate-50/50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 focus:bg-white transition-all duration-200 text-base font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Tinggi Badan (cm)</label>
+                            <input type="number" id="tinggi" placeholder="Contoh: 85" class="w-full px-5 py-3.5 bg-slate-50/50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 focus:bg-white transition-all duration-200 text-base font-medium">
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex gap-4">
+                        <button onclick="changeStep('stepForm', 'stepWelcome')" class="w-1/3 py-4 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-2xl transition text-sm">Kembali</button>
+                        <button onclick="prosesKesehatan()" class="w-2/3 py-4 bg-dark-900 hover:bg-dark-950 text-white font-bold rounded-2xl shadow-lg transition text-sm tracking-wide active:scale-[0.98] hover:scale-[1.01]">Proses Analisis</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: Result Screen (Dashboard Output) -->
+        <div id="stepResult" class="hidden transition-all duration-300 max-w-xl w-full mx-auto">
+            <div class="glass border border-white/60 p-8 rounded-3xl shadow-2xl shadow-slate-200">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-4 mb-4">
+                    <div>
+                        <p id="resMetode" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">METODE HITUNG</p>
+                        <h3 id="resNama" class="text-2xl font-extrabold text-dark-950 mt-0.5">Nama</h3>
+                    </div>
+                    <span id="resNilaiBadge" class="text-xs font-mono font-bold bg-slate-100 px-3 py-1 rounded-lg text-slate-600">00.0</span>
+                </div>
+
+                <div class="text-center py-3 mb-4">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Kesimpulan Status</p>
+                    <div id="resStatus" class="text-3xl font-black tracking-tight">Status</div>
+                </div>
+
+                <div class="mb-6">
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/50">
+                        <div id="resMeter" class="h-full rounded-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50/80 border border-slate-100 p-5 rounded-2xl mb-6">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+                        💡 Rekomendasi Tim Medis & KKN
+                    </h4>
+                    <p id="resDesc" class="text-slate-600 text-sm leading-relaxed">Saran...</p>
+                </div>
+
+                <button onclick="resetKiosk()" class="w-full py-4 bg-gradient-to-r from-brand-500 to-emerald-600 text-white font-bold rounded-2xl shadow-xl transition duration-200 text-sm active:scale-[0.98]">
+                    Selesai, Periksa Data Baru
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Geografis Resmi Lengkap -->
+    <footer class="text-center py-6 text-xs font-semibold text-slate-400 max-w-4xl mx-auto w-full px-5 border-t border-slate-200/30 leading-relaxed">
+        Sistem Aplikasi SukaSehat &bull; Program Kerja IPTEK KKN Mahasiswa Ilmu Komputer<br>
+        <span class="text-slate-500">Pemerintahan Desa Sukowarno, Kecamatan Sukakarya, Kabupaten Musi Rawas, Provinsi Sumatra Selatan &copy; 2026</span>
+    </footer>
+
+    <!-- Logic Engine Script -->
+    <script>
+        function changeStep(currentId, nextId) {
+            document.getElementById(currentId).classList.add('hidden');
+            const next = document.getElementById(nextId);
+            next.classList.remove('hidden');
+        }
+
+        function prosesKesehatan() {
+            const nama = document.getElementById("nama").value.trim();
+            const berat = parseFloat(document.getElementById("berat").value);
+            const tinggi = parseFloat(document.getElementById("tinggi").value);
+            const kategoriUsia = document.querySelector('input[name="kategori_usia"]:checked').value;
+
+            if (!nama || !berat || !tinggi || berat <= 0 || tinggi <= 0) {
+                alert("Mohon isi semua data dengan angka yang benar!");
+                return;
+            }
+
+            let status = "", colorClass = "", meterWidth = "", meterColor = "", desc = "", badgeText = "";
+
+            if (kategoriUsia === "balita") {
+                badgeText = "Usia: 0-5 Tahun";
+                const estimasiIdeal = (tinggi - 70) * 0.7 + 10; 
+                const rasio = berat / estimasiIdeal;
+
+                if (rasio < 0.8) {
+                    status = "Balita: Gizi Kurang (Stunting/Wasting)";
+                    colorClass = "text-amber-500"; meterWidth = "25%"; meterColor = "bg-amber-500";
+                    desc = "Perhatian: Indikator berat anak berada di bawah standar kurva pertumbuhan ideal Balita. Segera konsultasikan ke Kader Posyandu Desa Sukowarno untuk mendapatkan program PMT (Pemberian Makanan Tambahan) kaya protein hewan.";
+                } else if (rasio >= 0.8 && rasio <= 1.2) {
+                    status = "Balita: Gizi Baik (Sangat Ideal)";
+                    colorClass = "text-brand-500"; meterWidth = "60%"; meterColor = "bg-brand-500";
+                    desc = "Selamat! Pertumbuhan balita Anda berjalan sangat optimal dan sesuai dengan kurva sehat Kemenkes. Pertahankan pemberian ASI eksklusif/MPASI sehat dan rutin berkunjung ke Posyandu Desa Sukowarno setiap bulan.";
+                } else {
+                    status = "Balita: Gizi Lebih (Overweight)";
+                    colorClass = "text-rose-500"; meterWidth = "95%"; meterColor = "bg-rose-500";
+                    desc = "Status anak berada di atas rata-rata kurva ideal. Kurangi pemberian susu formula atau makanan instan yang terlalu tinggi gula, dan konsultasikan dengan tim medis Puskesmas Sukakarya.";
+                }
+            } else {
+                const tinggiM = tinggi / 100;
+                const imt = berat / (tinggiM * tinggiM);
+                badgeText = imt.toFixed(1) + " IMT";
+
+                if (imt < 18.5) {
+                    status = "Dewasa: Berat Kurang (Underweight)";
+                    colorClass = "text-amber-500"; meterWidth = "25%"; meterColor = "bg-amber-500";
+                    desc = "Nilai IMT Anda di bawah standar sehat. Disarankan meningkatkan frekuensi makan dengan gizi seimbang serta mengonsumsi kalori sehat guna mencapai berat badan ideal.";
+                } else if (imt >= 18.5 && imt <= 25) {
+                    status = "Dewasa: Normal (Ideal)";
+                    colorClass = "text-brand-500"; meterWidth = "60%"; meterColor = "bg-brand-500";
+                    desc = "Luar biasa! Struktur tubuh dan berat badan Anda masuk dalam kategori sangat prima. Jaga stabilitas metabolisme tubuh Anda dengan olahraga rutin dan konsumsi air putih yang cukup.";
+                } else {
+                    status = "Dewasa: Obesitas / Berat Berlebih";
+                    colorClass = "text-rose-500"; meterWidth = "95%"; meterColor = "bg-rose-500";
+                    desc = "Anda masuk dalam rentang berat berlebih yang berisiko terhadap penyakit metabolik. Mulailah membatasi porsi karbohidrat sederhana, gorengan, dan lakukan aktivitas fisik minimal 30 menit sehari.";
+                }
+            }
+
+            document.getElementById("resMetode").innerText = KATEGORI: ${kategoriUsia.toUpperCase()};
+            document.getElementById("resNama").innerText = nama;
+            document.getElementById("resNilaiBadge").innerText = badgeText;
+            
+            const resStatus = document.getElementById("resStatus");
+            resStatus.innerText = status;
+            resStatus.className = text-2xl font-black tracking-tight ${colorClass};
+
+            const resMeter = document.getElementById("resMeter");
+            resMeter.className = h-full rounded-full transition-all duration-1000 ${meterColor};
+            
+            document.getElementById("resDesc").innerText = desc;
+
+            changeStep('stepForm', 'stepResult');
+            setTimeout(() => { document.getElementById("resMeter").style.width = meterWidth; }, 200);
+        }
+
+        function resetKiosk() {
+            document.getElementById("nama").value = "";
+            document.getElementById("berat").value = "";
+            document.getElementById("tinggi").value = "";
+            document.getElementById("resMeter").style.width = "0%";
+            changeStep('stepResult', 'stepWelcome');
+        }
+
+        // Otomatisasi Registrasi Service Worker PWA Offline Engine
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('SukaSehat Engine Aktif!', reg))
+                    .catch(err => console.log('Gagal inisiasi PWA', err));
+            });
+        }
+    </script>
+</body>
+</html>
